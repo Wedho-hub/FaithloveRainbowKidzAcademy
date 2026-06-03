@@ -1,0 +1,78 @@
+/* ── Base ── */
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { font-family: 'Nunito', sans-serif; background: #FFFBF0; }
+
+/* ── Rainbow stripe banner ── */
+.rainbow-bar {
+  height: 8px;
+  background: linear-gradient(90deg,
+    #E63946 0%,  #E63946 14.28%,
+    #F4A261 14.28%, #F4A261 28.56%,
+    #FFD166 28.56%, #FFD166 42.84%,
+    #06D6A0 42.84%, #06D6A0 57.12%,
+    #118AB2 57.12%, #118AB2 71.4%,
+    #9B5DE5 71.4%,  #9B5DE5 85.68%,
+    #1B2A6B 85.68%, #1B2A6B 100%);
+}
+
+/* ── Hero gradient ── */
+.hero-bg {
+  background: linear-gradient(135deg, #1B2A6B 0%, #118AB2 45%, #06D6A0 100%);
+  position: relative;
+  overflow: hidden;
+}
+.hero-bg::before {
+  content: '';
+  position: absolute; inset: 0;
+  background: url("data:image/svg+xml,%3Csvg width='80' height='80' viewBox='0 0 80 80' xmlns='http://www.w3.org/2000/svg'%3E%3Ccircle cx='40' cy='40' r='30' fill='none' stroke='rgba(255,255,255,0.06)' stroke-width='2'/%3E%3C/svg%3E") repeat;
+}
+
+/* ── Bubble decorators ── */
+.bubble {
+  border-radius: 50%;
+  position: absolute;
+  opacity: 0.18;
+  pointer-events: none;
+}
+
+/* ── Section fade-in on scroll ── */
+.reveal { opacity: 0; transform: translateY(40px); transition: opacity 0.7s ease, transform 0.7s ease; }
+.reveal.visible { opacity: 1; transform: translateY(0); }
+
+/* ── Gallery hover ── */
+.gallery-img { transition: transform 0.3s ease, box-shadow 0.3s ease; }
+.gallery-img:hover { transform: scale(1.04) rotate(1deg); box-shadow: 0 20px 40px rgba(0,0,0,0.18); }
+
+/* ── Gallery video tile ── */
+.gallery-video {
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  display: block;
+  width: 100%;
+  border-radius: 1rem;
+  object-fit: cover;
+  height: 14rem;
+  background: #000;
+}
+.gallery-video:hover { transform: scale(1.03); box-shadow: 0 20px 40px rgba(0,0,0,0.22); }
+
+/* ── Nav link underline effect ── */
+.nav-link { position: relative; }
+.nav-link::after {
+  content: '';
+  position: absolute; bottom: -2px; left: 0;
+  width: 0; height: 3px;
+  background: #FFD166;
+  border-radius: 2px;
+  transition: width 0.3s ease;
+}
+.nav-link:hover::after { width: 100%; }
+
+/* ── Feature card hover ── */
+.feature-card { transition: transform 0.3s ease, box-shadow 0.3s ease; }
+.feature-card:hover { transform: translateY(-8px); box-shadow: 0 24px 48px rgba(27,42,107,0.15); }
+
+/* ── Scrollbar ── */
+::-webkit-scrollbar { width: 8px; }
+::-webkit-scrollbar-track { background: #f0f0f0; }
+::-webkit-scrollbar-thumb { background: #118AB2; border-radius: 4px; }

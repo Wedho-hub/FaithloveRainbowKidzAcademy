@@ -1,0 +1,624 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Faithlove Rainbow Kidz Academy – Montana, Matroosfontein, Cape Town</title>
+  <meta name="description" content="Faithlove Rainbow Kidz Academy – A nurturing, fun-filled early childhood development centre in Montana, Matroosfontein, Cape Town. Enrol today!" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Nunito (body) + Fredoka One (headings) -->
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Site styles -->
+  <link rel="stylesheet" href="css/styles.css" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['"Fredoka One"', 'cursive'],
+            body:    ['"Nunito"', 'sans-serif'],
+          },
+          colors: {
+            rainbow: {
+              red:    '#E63946',
+              orange: '#F4A261',
+              yellow: '#FFD166',
+              green:  '#06D6A0',
+              blue:   '#118AB2',
+              navy:   '#1B2A6B',
+              purple: '#9B5DE5',
+            },
+          },
+          keyframes: {
+            float: {
+              '0%,100%': { transform: 'translateY(0px)' },
+              '50%':      { transform: 'translateY(-12px)' },
+            },
+            wiggle: {
+              '0%,100%': { transform: 'rotate(-3deg)' },
+              '50%':     { transform: 'rotate(3deg)' },
+            },
+            slidein: {
+              from: { opacity: '0', transform: 'translateY(40px)' },
+              to:   { opacity: '1', transform: 'translateY(0)' },
+            },
+          },
+          animation: {
+            float:   'float 3s ease-in-out infinite',
+            wiggle:  'wiggle 2s ease-in-out infinite',
+            slidein: 'slidein 0.7s ease forwards',
+          },
+        },
+      },
+    }
+  </script>
+
+</head>
+<body class="font-body text-gray-800">
+
+<!-- ═══════════════════════════════════
+     RAINBOW TOP BAR
+═══════════════════════════════════ -->
+<div class="rainbow-bar"></div>
+
+<!-- ═══════════════════════════════════
+     NAVIGATION
+═══════════════════════════════════ -->
+<nav id="navbar" class="sticky top-0 z-50 bg-white/95 backdrop-blur shadow-sm">
+  <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between">
+
+    <!-- Logo -->
+    <a href="#home" class="flex items-center gap-3">
+      <div class="w-12 h-12 rounded-full overflow-hidden border-4 border-rainbow-yellow shadow-md">
+        <img src="images/hero1.jpeg" alt="Faithlove Rainbow Kidz Academy Logo" class="w-full h-full object-cover" />
+      </div>
+      <div class="leading-tight">
+        <span class="block font-display text-rainbow-navy text-lg leading-none">Faithlove Rainbow</span>
+        <span class="block font-display text-rainbow-blue text-sm">Kidz Academy</span>
+      </div>
+    </a>
+
+    <!-- Desktop Nav -->
+    <ul class="hidden md:flex items-center gap-8 font-bold text-rainbow-navy text-sm">
+      <li><a href="#home"     class="nav-link hover:text-rainbow-blue transition-colors">Home</a></li>
+      <li><a href="#about"    class="nav-link hover:text-rainbow-blue transition-colors">About</a></li>
+      <li><a href="#programs" class="nav-link hover:text-rainbow-blue transition-colors">Programs</a></li>
+      <li><a href="#gallery"  class="nav-link hover:text-rainbow-blue transition-colors">Gallery</a></li>
+      <li><a href="#contact"  class="nav-link hover:text-rainbow-blue transition-colors">Contact</a></li>
+      <li>
+        <a href="#contact" class="bg-rainbow-red text-white px-5 py-2 rounded-full font-display text-sm shadow hover:bg-red-600 transition-colors">
+          Enrol Now 🌈
+        </a>
+      </li>
+    </ul>
+
+    <!-- Mobile Hamburger -->
+    <button id="menu-toggle" class="md:hidden flex flex-col gap-1.5 p-2" aria-label="Open menu">
+      <span class="block w-6 h-0.5 bg-rainbow-navy rounded"></span>
+      <span class="block w-6 h-0.5 bg-rainbow-navy rounded"></span>
+      <span class="block w-6 h-0.5 bg-rainbow-navy rounded"></span>
+    </button>
+  </div>
+
+  <!-- Mobile Menu -->
+  <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-gray-100">
+    <ul class="flex flex-col items-center gap-4 py-6 font-bold text-rainbow-navy">
+      <li><a href="#home"     onclick="closeMobile()" class="hover:text-rainbow-blue">Home</a></li>
+      <li><a href="#about"    onclick="closeMobile()" class="hover:text-rainbow-blue">About</a></li>
+      <li><a href="#programs" onclick="closeMobile()" class="hover:text-rainbow-blue">Programs</a></li>
+      <li><a href="#gallery"  onclick="closeMobile()" class="hover:text-rainbow-blue">Gallery</a></li>
+      <li><a href="#contact"  onclick="closeMobile()" class="hover:text-rainbow-blue">Contact</a></li>
+      <li><a href="#contact"  onclick="closeMobile()" class="bg-rainbow-red text-white px-6 py-2 rounded-full">Enrol Now 🌈</a></li>
+    </ul>
+  </div>
+</nav>
+
+
+<!-- ═══════════════════════════════════
+     HERO
+═══════════════════════════════════ -->
+<section id="home" class="hero-bg min-h-screen flex items-center relative">
+
+  <!-- Floating bubbles -->
+  <div class="bubble w-64 h-64 bg-rainbow-yellow top-10 -left-20"></div>
+  <div class="bubble w-40 h-40 bg-rainbow-red bottom-20 right-10"></div>
+  <div class="bubble w-24 h-24 bg-rainbow-purple top-1/2 right-1/4"></div>
+
+  <div class="max-w-6xl mx-auto px-4 py-24 flex flex-col-reverse md:flex-row items-center gap-12 relative z-10">
+
+    <!-- Text -->
+    <div class="flex-1 text-center md:text-left">
+      <!-- Rainbow emoji strip -->
+      <div class="flex justify-center md:justify-start gap-2 text-3xl mb-4">
+        🌈 ⭐ 🎨 🎉 🏫
+      </div>
+      <h1 class="font-display text-5xl md:text-6xl text-white leading-tight mb-4 animate-slidein">
+        Where Little Stars<br/>
+        <span class="text-rainbow-yellow">Shine Bright!</span>
+      </h1>
+      <p class="text-blue-100 text-lg md:text-xl mb-8 max-w-lg leading-relaxed">
+        Faithlove Rainbow Kidz Academy is a warm, vibrant early childhood development centre in
+        <strong class="text-white">Montana, Matroosfontein, Cape Town</strong> — where every child's journey begins with love, laughter, and learning.
+      </p>
+      <div class="flex flex-col sm:flex-row gap-4 justify-center md:justify-start">
+        <a href="#contact" class="bg-rainbow-yellow text-rainbow-navy font-display text-lg px-8 py-4 rounded-full shadow-lg hover:scale-105 transition-transform">
+          Enrol Your Child 🎒
+        </a>
+        <a href="#programs" class="border-2 border-white text-white font-display text-lg px-8 py-4 rounded-full hover:bg-white hover:text-rainbow-navy transition-colors">
+          Our Programs
+        </a>
+      </div>
+
+      <!-- Trust badges -->
+      <div class="flex flex-wrap justify-center md:justify-start gap-4 mt-10">
+        <div class="flex items-center gap-2 bg-white/15 backdrop-blur rounded-full px-4 py-2 text-white text-sm font-bold">
+          ✅ Registered ECD Centre
+        </div>
+        <div class="flex items-center gap-2 bg-white/15 backdrop-blur rounded-full px-4 py-2 text-white text-sm font-bold">
+          ❤️ Safe &amp; Nurturing
+        </div>
+        <div class="flex items-center gap-2 bg-white/15 backdrop-blur rounded-full px-4 py-2 text-white text-sm font-bold">
+          📍 Cape Town
+        </div>
+      </div>
+    </div>
+
+    <!-- Hero image -->
+    <div class="flex-1 flex justify-center">
+      <div class="relative w-72 h-80 md:w-96 md:h-[26rem]">
+        <div class="absolute inset-0 bg-rainbow-yellow rounded-[40%_60%_55%_45%/45%_50%_55%_50%] opacity-30 animate-float"></div>
+        <img src="images/gallery2.jpeg"
+             alt="Happy children at Faithlove Rainbow Kidz Academy"
+             class="relative z-10 w-full h-full object-cover rounded-[40%_60%_55%_45%/45%_50%_55%_50%] border-4 border-white shadow-2xl" />
+        <!-- Floating star badges -->
+        <div class="absolute -top-4 -right-4 bg-rainbow-yellow text-rainbow-navy font-display text-sm px-3 py-2 rounded-full shadow-lg animate-wiggle z-20">
+          🌟 Ages 0–6
+        </div>
+        <div class="absolute -bottom-4 -left-4 bg-rainbow-red text-white font-display text-sm px-3 py-2 rounded-full shadow-lg animate-float z-20">
+          🎈 Enrol Now!
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Wave divider -->
+  <div class="absolute bottom-0 left-0 right-0">
+    <svg viewBox="0 0 1440 80" fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
+      <path d="M0 80 L0 40 Q360 0 720 40 Q1080 80 1440 40 L1440 80 Z" fill="#FFFBF0"/>
+    </svg>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════
+     STATS STRIP
+═══════════════════════════════════ -->
+<section class="bg-rainbow-navy py-10 reveal">
+  <div class="max-w-5xl mx-auto px-4 grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
+    <div>
+      <p class="font-display text-4xl text-rainbow-yellow">50+</p>
+      <p class="text-blue-200 text-sm mt-1 font-bold">Happy Kids</p>
+    </div>
+    <div>
+      <p class="font-display text-4xl text-rainbow-green">5+</p>
+      <p class="text-blue-200 text-sm mt-1 font-bold">Years of Care</p>
+    </div>
+    <div>
+      <p class="font-display text-4xl text-rainbow-orange">10+</p>
+      <p class="text-blue-200 text-sm mt-1 font-bold">Qualified Staff</p>
+    </div>
+    <div>
+      <p class="font-display text-4xl text-rainbow-red">100%</p>
+      <p class="text-blue-200 text-sm mt-1 font-bold">Love &amp; Dedication</p>
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════
+     ABOUT
+═══════════════════════════════════ -->
+<section id="about" class="py-24 bg-white">
+  <div class="max-w-6xl mx-auto px-4 flex flex-col md:flex-row items-center gap-16">
+
+    <!-- Image collage -->
+    <div class="flex-1 reveal">
+      <div class="relative grid grid-cols-2 gap-3">
+        <img src="images/gallery1.jpeg" alt="Kids at school" class="gallery-img rounded-3xl w-full h-48 object-cover shadow-lg" />
+        <img src="images/gallery3.jpeg" alt="Kids playing" class="gallery-img rounded-3xl w-full h-48 object-cover shadow-lg mt-8" />
+        <img src="images/gallery4.jpeg" alt="Kids learning" class="gallery-img rounded-3xl col-span-2 w-full h-52 object-cover shadow-lg" />
+        <!-- Decorative circle -->
+        <div class="absolute -bottom-6 -left-6 w-20 h-20 bg-rainbow-yellow rounded-full opacity-40 -z-10"></div>
+        <div class="absolute -top-6 -right-6 w-14 h-14 bg-rainbow-red rounded-full opacity-30 -z-10"></div>
+      </div>
+    </div>
+
+    <!-- Text -->
+    <div class="flex-1 reveal">
+      <span class="inline-block bg-rainbow-yellow/20 text-rainbow-navy font-bold text-sm uppercase tracking-widest px-4 py-1 rounded-full mb-4">About Us</span>
+      <h2 class="font-display text-4xl md:text-5xl text-rainbow-navy mb-6 leading-tight">
+        A Home Away<br/>From <span class="text-rainbow-blue">Home</span> 🏠
+      </h2>
+      <p class="text-gray-600 text-lg mb-4 leading-relaxed">
+        Faithlove Rainbow Kidz Academy was founded with one simple belief: <strong>every child deserves a safe, joyful, and stimulating environment</strong> to grow, explore, and discover the world.
+      </p>
+      <p class="text-gray-600 text-lg mb-6 leading-relaxed">
+        Located in the heart of <strong>Montana, Matroosfontein, Cape Town</strong>, we provide quality early childhood development for children aged <strong>0–6 years</strong>. Our dedicated team of qualified educators nurtures each child's unique potential through play-based learning and holistic development.
+      </p>
+      <ul class="space-y-3 mb-8">
+        <li class="flex items-center gap-3 text-gray-700 font-semibold">
+          <span class="text-2xl">🌈</span> Rainbow-themed, stimulating learning environment
+        </li>
+        <li class="flex items-center gap-3 text-gray-700 font-semibold">
+          <span class="text-2xl">🍎</span> Nutritious meals provided daily
+        </li>
+        <li class="flex items-center gap-3 text-gray-700 font-semibold">
+          <span class="text-2xl">🎓</span> CAPS-aligned early learning curriculum
+        </li>
+        <li class="flex items-center gap-3 text-gray-700 font-semibold">
+          <span class="text-2xl">🤝</span> Parent communication &amp; involvement encouraged
+        </li>
+      </ul>
+      <a href="#contact" class="inline-block bg-rainbow-blue text-white font-display text-lg px-8 py-3 rounded-full shadow hover:bg-blue-700 transition-colors">
+        Learn More
+      </a>
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════
+     PROGRAMS
+═══════════════════════════════════ -->
+<section id="programs" class="py-24 bg-gradient-to-b from-blue-50 to-white">
+  <div class="max-w-6xl mx-auto px-4">
+    <div class="text-center mb-16 reveal">
+      <span class="inline-block bg-rainbow-green/20 text-rainbow-navy font-bold text-sm uppercase tracking-widest px-4 py-1 rounded-full mb-4">What We Offer</span>
+      <h2 class="font-display text-4xl md:text-5xl text-rainbow-navy">Our Programs 🎨</h2>
+      <p class="text-gray-500 mt-3 text-lg">Thoughtfully designed for every stage of your child's development.</p>
+    </div>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+
+      <!-- Card 1 -->
+      <div class="feature-card bg-white rounded-3xl p-8 shadow-md border-t-4 border-rainbow-red reveal">
+        <div class="text-5xl mb-4">👶</div>
+        <h3 class="font-display text-2xl text-rainbow-navy mb-2">Baby Care</h3>
+        <p class="text-sm font-bold text-rainbow-red mb-3">Ages 0–1</p>
+        <p class="text-gray-600 leading-relaxed">Gentle, loving care for your littlest ones in a warm and safe nursery environment with attentive qualified caregivers.</p>
+      </div>
+
+      <!-- Card 2 -->
+      <div class="feature-card bg-white rounded-3xl p-8 shadow-md border-t-4 border-rainbow-orange reveal">
+        <div class="text-5xl mb-4">🧸</div>
+        <h3 class="font-display text-2xl text-rainbow-navy mb-2">Toddler Group</h3>
+        <p class="text-sm font-bold text-rainbow-orange mb-3">Ages 1–3</p>
+        <p class="text-gray-600 leading-relaxed">Encouraging exploration, motor skills, and early socialisation through play, music, art, and sensory activities.</p>
+      </div>
+
+      <!-- Card 3 -->
+      <div class="feature-card bg-white rounded-3xl p-8 shadow-md border-t-4 border-rainbow-yellow reveal">
+        <div class="text-5xl mb-4">🎒</div>
+        <h3 class="font-display text-2xl text-rainbow-navy mb-2">Pre-School</h3>
+        <p class="text-sm font-bold text-rainbow-yellow mb-3 text-amber-500">Ages 3–5</p>
+        <p class="text-gray-600 leading-relaxed">Structured yet playful learning to build school readiness: literacy, numeracy, life skills, and emotional intelligence.</p>
+      </div>
+
+      <!-- Card 4 -->
+      <div class="feature-card bg-white rounded-3xl p-8 shadow-md border-t-4 border-rainbow-green reveal">
+        <div class="text-5xl mb-4">📚</div>
+        <h3 class="font-display text-2xl text-rainbow-navy mb-2">Grade R Prep</h3>
+        <p class="text-sm font-bold text-rainbow-green mb-3">Ages 5–6</p>
+        <p class="text-gray-600 leading-relaxed">Preparing your child for Grade 1 with confidence — focusing on reading readiness, number concepts, and independence.</p>
+      </div>
+
+      <!-- Card 5 -->
+      <div class="feature-card bg-white rounded-3xl p-8 shadow-md border-t-4 border-rainbow-blue reveal">
+        <div class="text-5xl mb-4">🌞</div>
+        <h3 class="font-display text-2xl text-rainbow-navy mb-2">After-Care</h3>
+        <p class="text-sm font-bold text-rainbow-blue mb-3">Flexible Hours</p>
+        <p class="text-gray-600 leading-relaxed">Extended care options to suit busy parents. A safe, supervised space for homework, play, and healthy snacks.</p>
+      </div>
+
+      <!-- Card 6 -->
+      <div class="feature-card bg-white rounded-3xl p-8 shadow-md border-t-4 border-rainbow-purple reveal">
+        <div class="text-5xl mb-4">🎭</div>
+        <h3 class="font-display text-2xl text-rainbow-navy mb-2">Extra Murals</h3>
+        <p class="text-sm font-bold text-rainbow-purple mb-3">All Ages</p>
+        <p class="text-gray-600 leading-relaxed">Enrichment activities including drama, creative arts, physical education, and cultural events to celebrate every child.</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════
+     GALLERY
+═══════════════════════════════════ -->
+<section id="gallery" class="py-24 bg-white">
+  <div class="max-w-6xl mx-auto px-4">
+    <div class="text-center mb-16 reveal">
+      <span class="inline-block bg-rainbow-purple/20 text-rainbow-navy font-bold text-sm uppercase tracking-widest px-4 py-1 rounded-full mb-4">Life At Our School</span>
+      <h2 class="font-display text-4xl md:text-5xl text-rainbow-navy">Gallery 📸</h2>
+      <p class="text-gray-500 mt-3 text-lg">Moments of joy, learning, and friendship.</p>
+    </div>
+
+    <div class="grid grid-cols-2 md:grid-cols-3 gap-4 reveal">
+      <img src="images/hero1.jpeg"    alt="Faithlove Rainbow Kidz Academy" class="gallery-img rounded-2xl w-full h-56 object-cover shadow-md" />
+      <img src="images/gallery1.jpeg" alt="Kids at school"                 class="gallery-img rounded-2xl w-full h-56 object-cover shadow-md" />
+      <img src="images/gallery2.jpeg" alt="Children learning"              class="gallery-img rounded-2xl w-full h-56 object-cover shadow-md" />
+      <img src="images/gallery3.jpeg" alt="Kids playing"                   class="gallery-img rounded-2xl w-full h-56 object-cover shadow-md" />
+      <img src="images/gallery4.jpeg" alt="Happy children"                 class="gallery-img rounded-2xl w-full h-56 object-cover shadow-md" />
+      <!-- School tour video -->
+      <video class="gallery-video shadow-md" controls preload="none" poster="images/hero1.jpeg">
+        <source src="videos/school-tour.mp4" type="video/mp4" />
+        Your browser does not support video.
+      </video>
+    </div>
+
+    <p class="text-center mt-8 text-gray-400 text-sm italic">📲 Follow us on Facebook &amp; WhatsApp for more daily moments!</p>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════
+     TESTIMONIALS
+═══════════════════════════════════ -->
+<section class="py-20 bg-gradient-to-br from-rainbow-navy via-rainbow-blue to-rainbow-green">
+  <div class="max-w-5xl mx-auto px-4">
+    <div class="text-center mb-14 reveal">
+      <h2 class="font-display text-4xl md:text-5xl text-white">What Parents Say 💬</h2>
+    </div>
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+
+      <div class="bg-white/10 backdrop-blur rounded-3xl p-8 text-white reveal">
+        <p class="text-3xl mb-3">⭐⭐⭐⭐⭐</p>
+        <p class="italic text-blue-100 mb-6 leading-relaxed">"My daughter absolutely loves coming to school every morning. The teachers are warm, patient, and truly care about each child. Best decision we ever made!"</p>
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 bg-rainbow-yellow rounded-full flex items-center justify-center font-display text-rainbow-navy">N</div>
+          <div>
+            <p class="font-bold text-sm">Nomsa D.</p>
+            <p class="text-blue-200 text-xs">Parent of a 3-year-old</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="bg-white/10 backdrop-blur rounded-3xl p-8 text-white reveal">
+        <p class="text-3xl mb-3">⭐⭐⭐⭐⭐</p>
+        <p class="italic text-blue-100 mb-6 leading-relaxed">"Such a beautiful, colourful space! My son has grown so much since joining. His speech, confidence, and social skills have improved tremendously."</p>
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 bg-rainbow-red rounded-full flex items-center justify-center font-display text-white">T</div>
+          <div>
+            <p class="font-bold text-sm">Thandi M.</p>
+            <p class="text-blue-200 text-xs">Parent of a 4-year-old</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="bg-white/10 backdrop-blur rounded-3xl p-8 text-white reveal">
+        <p class="text-3xl mb-3">⭐⭐⭐⭐⭐</p>
+        <p class="italic text-blue-100 mb-6 leading-relaxed">"The staff is incredibly professional and the facility is always clean and safe. I can go to work every day knowing my child is in the best hands."</p>
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 bg-rainbow-green rounded-full flex items-center justify-center font-display text-rainbow-navy">S</div>
+          <div>
+            <p class="font-bold text-sm">Shamiela A.</p>
+            <p class="text-blue-200 text-xs">Parent of a 2-year-old</p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════
+     CONTACT / ENROL
+═══════════════════════════════════ -->
+<section id="contact" class="py-24 bg-white">
+  <div class="max-w-6xl mx-auto px-4 flex flex-col md:flex-row gap-16">
+
+    <!-- Info Column -->
+    <div class="flex-1 reveal">
+      <span class="inline-block bg-rainbow-orange/20 text-rainbow-navy font-bold text-sm uppercase tracking-widest px-4 py-1 rounded-full mb-4">Get In Touch</span>
+      <h2 class="font-display text-4xl md:text-5xl text-rainbow-navy mb-6">Enrol Your<br/><span class="text-rainbow-blue">Little Star</span> ⭐</h2>
+      <p class="text-gray-600 text-lg mb-8 leading-relaxed">
+        We'd love to welcome your family to Faithlove Rainbow Kidz Academy. Contact us today to book a visit or enquire about available spaces.
+      </p>
+
+      <div class="space-y-6">
+        <div class="flex items-start gap-4">
+          <span class="text-3xl">📍</span>
+          <div>
+            <p class="font-bold text-rainbow-navy">Address</p>
+            <p class="text-gray-600">[Street Address], Montana<br/>Matroosfontein, Cape Town<br/>Western Cape, South Africa</p>
+          </div>
+        </div>
+        <div class="flex items-start gap-4">
+          <span class="text-3xl">📞</span>
+          <div>
+            <p class="font-bold text-rainbow-navy">Phone / WhatsApp</p>
+            <a href="tel:+27000000000" class="text-rainbow-blue hover:underline font-semibold">+27 (0)00 000 0000</a>
+          </div>
+        </div>
+        <div class="flex items-start gap-4">
+          <span class="text-3xl">✉️</span>
+          <div>
+            <p class="font-bold text-rainbow-navy">Email</p>
+            <a href="mailto:info@faithloverainbow.co.za" class="text-rainbow-blue hover:underline font-semibold">info@faithloverainbow.co.za</a>
+          </div>
+        </div>
+        <div class="flex items-start gap-4">
+          <span class="text-3xl">🕐</span>
+          <div>
+            <p class="font-bold text-rainbow-navy">Operating Hours</p>
+            <p class="text-gray-600">Monday – Friday: 06:30 – 17:30</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Social -->
+      <div class="flex gap-4 mt-8">
+        <a href="#" class="flex items-center gap-2 bg-blue-600 text-white px-5 py-2.5 rounded-full font-bold text-sm hover:bg-blue-700 transition-colors">
+          📘 Facebook
+        </a>
+        <a href="https://wa.me/27000000000" target="_blank" rel="noopener noreferrer" class="flex items-center gap-2 bg-green-500 text-white px-5 py-2.5 rounded-full font-bold text-sm hover:bg-green-600 transition-colors">
+          💬 WhatsApp
+        </a>
+      </div>
+    </div>
+
+    <!-- Contact Form -->
+    <div class="flex-1 reveal">
+      <div class="bg-gradient-to-br from-blue-50 to-green-50 rounded-3xl p-10 shadow-lg border border-gray-100">
+        <h3 class="font-display text-2xl text-rainbow-navy mb-6">Send Us a Message 📩</h3>
+        <form id="contact-form" class="space-y-4" onsubmit="event.preventDefault(); handleFormSubmit();">
+          <div>
+            <label class="block text-sm font-bold text-gray-700 mb-1" for="parent_name">Parent / Guardian Name</label>
+            <input type="text" id="parent_name" name="parent_name" placeholder="e.g. Nomsa Dlamini" autocomplete="name"
+              class="w-full border border-gray-200 rounded-xl px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-rainbow-blue bg-white" required />
+          </div>
+          <div>
+            <label class="block text-sm font-bold text-gray-700 mb-1" for="phone">Phone / WhatsApp Number</label>
+            <input type="tel" id="phone" name="phone" placeholder="+27 ..." autocomplete="tel"
+              class="w-full border border-gray-200 rounded-xl px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-rainbow-blue bg-white" required />
+          </div>
+          <div>
+            <label class="block text-sm font-bold text-gray-700 mb-1" for="email">Email Address</label>
+            <input type="email" id="email" name="email" placeholder="your@email.com" autocomplete="email"
+              class="w-full border border-gray-200 rounded-xl px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-rainbow-blue bg-white" />
+          </div>
+          <div>
+            <label class="block text-sm font-bold text-gray-700 mb-1" for="age_group">Child's Age Group</label>
+            <select id="age_group" name="age_group"
+              class="w-full border border-gray-200 rounded-xl px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-rainbow-blue bg-white">
+              <option value="">Select age group</option>
+              <option value="0-1">0 – 1 year (Baby)</option>
+              <option value="1-3">1 – 3 years (Toddler)</option>
+              <option value="3-5">3 – 5 years (Pre-School)</option>
+              <option value="5-6">5 – 6 years (Grade R Prep)</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-sm font-bold text-gray-700 mb-1" for="message">Message</label>
+            <textarea id="message" name="message" rows="4" placeholder="Tell us how we can help..."
+              class="w-full border border-gray-200 rounded-xl px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-rainbow-blue bg-white resize-none"></textarea>
+          </div>
+          <button type="button" onclick="handleFormSubmit()"
+            class="w-full bg-rainbow-red text-white font-display text-lg py-4 rounded-xl shadow hover:bg-red-600 transition-colors hover:scale-[1.02] active:scale-100">
+            Send Message 🚀
+          </button>
+          <p class="text-xs text-gray-400 text-center">⚡ We typically respond within 2 hours on WhatsApp</p>
+        </form>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════
+     MAP PLACEHOLDER
+═══════════════════════════════════ -->
+<section class="bg-gray-100 py-6">
+  <div class="max-w-6xl mx-auto px-4">
+    <div class="rounded-3xl overflow-hidden shadow-lg h-64 bg-gradient-to-br from-rainbow-blue/20 to-rainbow-green/20 flex items-center justify-center">
+      <!-- Replace the src with a real Google Maps embed for Montana, Matroosfontein -->
+      <div class="text-center">
+        <p class="text-4xl mb-2">🗺️</p>
+        <p class="font-bold text-rainbow-navy">Montana, Matroosfontein, Cape Town</p>
+        <a href="https://www.google.com/maps/search/Montana+Matroosfontein+Cape+Town"
+           target="_blank" rel="noopener noreferrer"
+           class="inline-block mt-3 bg-rainbow-blue text-white text-sm font-bold px-5 py-2 rounded-full hover:bg-blue-700 transition-colors">
+          Open in Google Maps
+        </a>
+        <p class="text-xs text-gray-400 mt-2">💡 Replace with a Google Maps iframe embed in your final version</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════
+     FOOTER
+═══════════════════════════════════ -->
+<footer class="bg-rainbow-navy text-white pt-16 pb-8">
+  <div class="max-w-6xl mx-auto px-4">
+    <div class="grid grid-cols-1 md:grid-cols-4 gap-10 mb-10">
+
+      <!-- Brand -->
+      <div class="md:col-span-2">
+        <div class="flex items-center gap-3 mb-4">
+          <div class="w-12 h-12 rounded-full overflow-hidden border-4 border-rainbow-yellow">
+            <img src="images/hero1.jpeg" alt="Logo" class="w-full h-full object-cover" />
+          </div>
+          <div>
+            <p class="font-display text-lg leading-none">Faithlove Rainbow</p>
+            <p class="font-display text-rainbow-yellow text-sm">Kidz Academy</p>
+          </div>
+        </div>
+        <p class="text-blue-200 text-sm leading-relaxed max-w-sm">
+          A nurturing early childhood development centre in Montana, Matroosfontein, Cape Town — inspiring little minds since [Year].
+        </p>
+        <div class="rainbow-bar mt-6 rounded-full h-2"></div>
+      </div>
+
+      <!-- Quick Links -->
+      <div>
+        <h4 class="font-display text-rainbow-yellow text-lg mb-4">Quick Links</h4>
+        <ul class="space-y-2 text-blue-200 text-sm">
+          <li><a href="#home"     class="hover:text-white transition-colors">🏠 Home</a></li>
+          <li><a href="#about"    class="hover:text-white transition-colors">ℹ️ About Us</a></li>
+          <li><a href="#programs" class="hover:text-white transition-colors">🎨 Programs</a></li>
+          <li><a href="#gallery"  class="hover:text-white transition-colors">📸 Gallery</a></li>
+          <li><a href="#contact"  class="hover:text-white transition-colors">✉️ Contact</a></li>
+        </ul>
+      </div>
+
+      <!-- Contact -->
+      <div>
+        <h4 class="font-display text-rainbow-yellow text-lg mb-4">Contact</h4>
+        <ul class="space-y-2 text-blue-200 text-sm">
+          <li>📍 Montana, Matroosfontein<br/>&nbsp;&nbsp;&nbsp;&nbsp;Cape Town, WC</li>
+          <li>📞 <a href="tel:+27000000000" class="hover:text-white">+27 (0)00 000 0000</a></li>
+          <li>✉️ <a href="mailto:info@faithloverainbow.co.za" class="hover:text-white">info@faithloverainbow.co.za</a></li>
+          <li>🕐 Mon–Fri: 06:30–17:30</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="border-t border-white/10 pt-6 flex flex-col md:flex-row justify-between items-center gap-4 text-sm text-blue-300">
+      <p>© 2026 Faithlove Rainbow Kidz Academy. All rights reserved.</p>
+      <p>
+        Website crafted with ❤️ by
+        <a href="https://tishbitedigital.co.za" target="_blank" rel="noopener noreferrer" class="text-rainbow-yellow font-bold hover:underline">TishBite Digital</a>
+      </p>
+    </div>
+  </div>
+</footer>
+
+
+<!-- ═══════════════════════════════════
+     FLOATING WHATSAPP BUTTON
+═══════════════════════════════════ -->
+<a href="https://wa.me/27000000000?text=Hi%2C%20I'd%20like%20to%20enquire%20about%20enrolling%20my%20child%20at%20Faithlove%20Rainbow%20Kidz%20Academy."
+   target="_blank" rel="noopener noreferrer"
+   class="fixed bottom-6 right-6 z-50 bg-green-500 text-white w-16 h-16 rounded-full flex items-center justify-center shadow-2xl hover:scale-110 transition-transform text-3xl"
+   aria-label="Chat on WhatsApp">
+  💬
+</a>
+
+
+<!-- ═══════════════════════════════════
+     JAVASCRIPT
+═══════════════════════════════════ -->
+<script src="js/main.js"></script>
+
+</body>
+</html>
