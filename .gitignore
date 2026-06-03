@@ -1,0 +1,51 @@
+# ── Windows ──
+Thumbs.db
+Thumbs.db:encryptable
+ehthumbs.db
+ehthumbs_vista.db
+Desktop.ini
+$RECYCLE.BIN/
+*.lnk
+
+# ── macOS ──
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+
+# ── VS Code ──
+.vscode/
+*.code-workspace
+
+# ── JetBrains IDEs ──
+.idea/
+*.iml
+
+# ── PHP ──
+*.log
+error_log
+php_errors.log
+
+# ── Environment / secrets ──
+.env
+.env.local
+.env.*.local
+
+# ── Node (if build tools are added later) ──
+node_modules/
+npm-debug.log*
+yarn-error.log*
+package-lock.json
+
+# ── Claude Code internals ──
+.sixth/
+
+# ── Deployment artefacts ──
+*.zip
+*.tar.gz
+*.bak
+
+# ── Editor swap / temp files ──
+*~
+*.swp
+*.swo
